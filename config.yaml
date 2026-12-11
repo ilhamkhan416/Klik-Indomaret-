@@ -1,0 +1,9 @@
+target:
+  name: "klikindomaret_grocery"
+  base_url: "https://www.klikindomaret.com/category/makanan-minuman?page={page}"
+  start_page: 1
+  max_pages: 5
+  delay_seconds: 3
+
+output:
+  filename: "harga_klikindomaret"
