@@ -1,6 +1,6 @@
 target:
   name: "klikindomaret_grocery"
-  base_url: "https://www.klikindomaret.com/category/makanan-minuman?page={page}"
+  base_url: "https://www.klikindomaret.com/xpress/category/dapur-bahan-masakan?page={page}"
   start_page: 1
   max_pages: 5
   delay_seconds: 3
