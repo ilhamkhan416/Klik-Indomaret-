@@ -1,0 +1,42 @@
+name: Run KlikIndomaret Scraper
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'URL Kategori KlikIndomaret (gunakan {page})'
+        required: true
+        default: 'https://www.klikindomaret.com/category/makanan-minuman?page={page}'
+      max_pages:
+        description: 'Jumlah maksimal halaman'
+        required: true
+        default: '5'
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Run Scraper
+        env:
+          TARGET_URL: ${{ github.event.inputs.base_url }}
+          MAX_PAGES: ${{ github.event.inputs.max_pages }}
+        run: python main.py
+
+      - name: Upload Hasil Excel
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-scraping-klikindomaret
+          path: output/*.xlsx
