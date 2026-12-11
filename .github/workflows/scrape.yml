@@ -6,7 +6,7 @@ on:
       base_url:
         description: 'URL Kategori KlikIndomaret (gunakan {page})'
         required: true
-        default: 'https://www.klikindomaret.com/category/makanan-minuman?page={page}'
+        default: 'https://www.klikindomaret.com/xpress/category/dapur-bahan-masakan?page={page}'
       max_pages:
         description: 'Jumlah maksimal halaman'
         required: true
